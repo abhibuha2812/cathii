@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Baby Name</title>
+
+    <style>
+        body {
+            background: url('/vecteezy_empty-nature-landscape-scene-with-blur-background_3489248/vecteezy_empty-nature-landscape-scene-with-blur-background_.jpg') no-repeat center center fixed;
+            background-size: cover;
+            text-align: center;
+            padding-top: 20px;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        /* Center Name */
+        .name-box {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+            z-index: 20;
+        }
+
+        .name-box::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 600px;
+            height: 260px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(255, 255, 0, 0.5), transparent);
+            filter: blur(35px);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .name {
+            font-size: 70px;
+            font-weight: bold;
+            color: #fffb00;
+            text-shadow:
+                0 0 20px #fff700,
+                0 0 40px #ffee00,
+                0 0 60px #ffdd00;
+            animation: glow 2.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px #fff700;
+            }
+
+            to {
+                text-shadow: 0 0 50px #ffe600;
+            }
+        }
+
+        /* Countdown */
+        .countdown {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 130px;
+            font-weight: bold;
+            color: yellow;
+            text-shadow: 0 0 30px black;
+            z-index: 200;
+        }
+
+        /* Fireworks Canvas */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: none;
+            z-index: 9999;
+        }
+
+        /* Balloons */
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 60px;
+            height: 80px;
+            border-radius: 50% 50% 50% 50%;
+            opacity: 0.8;
+            animation: floatUp linear infinite;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            width: 2px;
+            height: 20px;
+            background: #555;
+            transform: translateX(-50%);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: translateY(-50vh) rotate(10deg);
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(-10deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <h1>✨ Baby Boy Name ✨</h1>
+
+    <!-- Countdown -->
+    <div class="countdown" id="count">5</div>
+
+    <!-- Name Appears -->
+    <div class="name-box" id="nameBox">
+        <div class="name">PRATHAM</div>
+        <div class="name">પ્રથમ</div>
+    </div>
+
+    <audio autoplay loop>
+        <source src="https://www.fesliyanstudios.com/play-mp3/387" type="audio/mpeg">
+    </audio>
+
+    <script>
+        /* COUNTDOWN */
+        let count = 5;
+        let countDiv = document.getElementById("count");
+        let nameBox = document.getElementById("nameBox");
+
+        /* FIREWORK CANVAS */
+        let canvas = document.getElementById("fireworksCanvas");
+        let ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let timer = setInterval(() => {
+            count--;
+            countDiv.innerText = count;
+
+            if (count === 0) {
+                clearInterval(timer);
+
+                countDiv.style.display = "none";
+                nameBox.style.display = "block";
+
+                canvas.style.display = "block";
+
+                startFireworks();     // 🔥 start normal fireworks
+                nameFireworksBurst(); // 🔥 fireworks around name
+                createBalloons(15);   // 🎈 create balloons
+            }
+        }, 1000);
+
+        /* ========== FIREWORKS ========== */
+        let particles = [];
+
+        function startFireworks() {
+            setInterval(() => createFirework(), 300);
+        }
+
+        function createFirework() {
+            let x = Math.random() * canvas.width;
+            let y = Math.random() * canvas.height * 0.5;
+
+            for (let i = 0; i < 40; i++) {
+                particles.push({
+                    x: x,
+                    y: y,
+                    speed: Math.random() * 4 + 1,
+                    angle: Math.random() * Math.PI * 2,
+                    size: Math.random() * 3 + 1,
+                    color: `hsl(${Math.random() * 360}, 100%, 60%)`,
+                    life: 70
+                });
+            }
+        }
+
+        /* 🎆 BIG FIREWORK BURST AROUND NAME */
+        function nameFireworksBurst() {
+            let rect = nameBox.getBoundingClientRect();
+            let centerX = rect.left + rect.width / 2;
+            let centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x: centerX,
+                    y: centerY,
+                    speed: Math.random() * 5 + 2,
+                    angle: Math.random() * Math.PI * 2,
+                    size: Math.random() * 4 + 2,
+                    color: `hsl(${Math.random() * 360}, 100%, 60%)`,
+                    life: 90
+                });
+            }
+
+            setTimeout(nameFireworksBurst, 1000);
+        }
+
+        /* Animation Loop */
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach((p, i) => {
+                p.x += Math.cos(p.angle) * p.speed;
+                p.y += Math.sin(p.angle) * p.speed;
+                p.life--;
+
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (p.life <= 0) particles.splice(i, 1);
+            });
+
+            requestAnimationFrame(animateFireworks);
+        }
+        animateFireworks();
+
+        /* 🎈 BALLOONS CREATION */
+        function createBalloons(num) {
+            for (let i = 0; i < num; i++) {
+                let balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                balloon.style.left = Math.random() * window.innerWidth + 'px';
+                balloon.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
+                balloon.style.animationDuration = 5 + Math.random() * 5 + 's';
+                document.body.appendChild(balloon);
+
+                // Remove after animation
+                balloon.addEventListener('animationend', () => balloon.remove());
+            }
+
+            // Repeat balloons every 3 seconds
+            setTimeout(() => createBalloons(num), 3000);
+        }
+    </script>
+
+</body>
+
+</html>
